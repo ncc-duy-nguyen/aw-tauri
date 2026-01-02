@@ -17,15 +17,15 @@ name = "aw_tauri_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = { version = "2.0.5", features = [] }
+tauri-build = { version = "2.2.2", features = [] }
 
 [dependencies]
 shell-words = "1.1.0"
 tauri = { version = "2.2.2", features = ["tray-icon"] }
-tauri-plugin-shell = "2.2.0"
-tauri-plugin-dialog = "2.2.0"
-tauri-plugin-notification = "2.2.1"
-tauri-plugin-single-instance = "2.2.1"
+tauri-plugin-shell = "2.2.2"
+tauri-plugin-dialog = "2.2.2"
+tauri-plugin-notification = "2.2.2"
+tauri-plugin-single-instance = "2.2.2"
 
 notify = "8.0.0"
 appdirs = "0.2.0"
@@ -38,12 +38,12 @@ fern = { version = "0.7.1", features = ["colored"] }
 chrono = "0.4.39"
 aw-server = { git = "https://github.com/ActivityWatch/aw-server-rust.git", branch = "master" }
 aw-datastore = { git = "https://github.com/ActivityWatch/aw-server-rust.git", branch = "master" }
-tauri-plugin-opener = "2"
+tauri-plugin-opener = "2.2.2"
 glob = "0.3.1"
 [target.'cfg(unix)'.dependencies]
 nix = { version = "0.29.0", features = ["process", "signal"] }
 [target.'cfg(windows)'.dependencies]
-winapi = { version = "0.3.9", features = ["winuser"] }
+winapi = { version = "0.3.9", features = ["winuser", "processthreadsapi", "winbase", "handleapi", "winnt"] }
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
-tauri-plugin-autostart = "2.2.0"
+tauri-plugin-autostart = "2.2.2"
